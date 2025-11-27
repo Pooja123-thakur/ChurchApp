@@ -1,0 +1,1786 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>John Wesly Ministries</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+        
+        :root {
+            --primary: #2E6EB5; /* Blue */
+            --primary-light: #5D3A9B; /* Purple */
+            --primary-dark: #1a4b8c; /* Dark blue */
+            --secondary: #ffd700; /* Gold */
+            --secondary-light: #ffec8b; /* Light gold */
+            --accent: #9370db; /* Medium purple */
+            --light: #f8f6f0; /* Off-white */
+            --dark: #2c1810; /* Dark brown */
+            --gray: #6b7280;
+            --success: #2d5016; /* Dark green */
+            --card-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1), 0 2px 4px -1px rgba(0, 0, 0, 0.06);
+            --elevated-shadow: 0 10px 15px -3px rgba(0, 0, 0, 0.1), 0 4px 6px -2px rgba(0, 0, 0, 0.05);
+            --border-radius: 16px;
+        }
+        
+        body {
+            background-color: var(--light);
+            color: var(--dark);
+            line-height: 1.6;
+            overflow-x: hidden;
+        }
+        
+        .app-container {
+            max-width: 480px;
+            margin: 0 auto;
+            background: white;
+            min-height: 100vh;
+            box-shadow: 0 0 20px rgba(0,0,0,0.1);
+            position: relative;
+            overflow-x: hidden;
+        }
+        
+        /* Splash Screen */
+        .splash-screen {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(135deg, var(--primary), var(--primary-light));
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            z-index: 9999;
+            transition: opacity 0.5s ease;
+        }
+        
+        .splash-logo {
+            font-size: 36px;
+            color: var(--secondary);
+            margin-bottom: 20px;
+            text-align: center;
+        }
+        
+        .splash-logo i {
+            font-size: 48px;
+            margin-bottom: 15px;
+            display: block;
+        }
+        
+        .splash-title {
+            font-size: 28px;
+            font-weight: 700;
+            color: white;
+            margin-bottom: 10px;
+        }
+        
+        .splash-tagline {
+            color: rgba(255, 255, 255, 0.8);
+            font-size: 16px;
+            text-align: center;
+            padding: 0 20px;
+        }
+        
+        .splash-loader {
+            width: 40px;
+            height: 40px;
+            border: 4px solid rgba(255, 255, 255, 0.3);
+            border-top: 4px solid var(--secondary);
+            border-radius: 50%;
+            animation: spin 1s linear infinite;
+            margin-top: 30px;
+        }
+        
+        @keyframes spin {
+            0% { transform: rotate(0deg); }
+            100% { transform: rotate(360deg); }
+        }
+        
+        /* Header Styles */
+        .header {
+            background: linear-gradient(135deg, var(--primary), var(--primary-dark));
+            color: white;
+            padding: 25px 20px 20px;
+            text-align: center;
+            position: relative;
+            border-radius: 0 0 var(--border-radius) var(--border-radius);
+            box-shadow: var(--elevated-shadow);
+        }
+        
+        .header-top {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 15px;
+        }
+        
+        .logo-container {
+            display: flex;
+            align-items: center;
+        }
+        
+        .logo {
+            font-size: 18px;
+            font-weight: 700;
+            display: flex;
+            align-items: center;
+        }
+        
+        .logo i {
+            margin-right: 8px;
+            color: var(--secondary);
+            font-size: 20px;
+        }
+        
+        .header-icons {
+            display: flex;
+            gap: 10px;
+        }
+        
+        .header-icon {
+            position: relative;
+            width: 40px;
+            height: 40px;
+            background: rgba(255, 255, 255, 0.2);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            transition: all 0.3s;
+        }
+        
+        .header-icon:active {
+            transform: scale(0.95);
+        }
+        
+        .notification-badge {
+            position: absolute;
+            top: 5px;
+            right: 5px;
+            width: 8px;
+            height: 8px;
+            background: red;
+            border-radius: 50%;
+            animation: pulse 1.5s infinite;
+        }
+        
+        .tagline {
+            font-size: 14px;
+            opacity: 0.9;
+            margin-bottom: 20px;
+        }
+        
+        /* Profile Section */
+        .profile-section {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-top: 15px;
+            gap: 15px;
+        }
+        
+        .profile-card {
+            text-align: center;
+            transition: transform 0.3s, box-shadow 0.3s;
+            cursor: pointer;
+            border-radius: var(--border-radius);
+            padding: 10px;
+            flex: 1;
+        }
+        
+        .profile-card:active {
+            transform: scale(0.95);
+            background: rgba(255, 255, 255, 0.1);
+        }
+        
+        .profile-img {
+            width: 100px;
+            height: 100px;
+            border-radius: 12px;
+            object-fit: cover;
+            border: 3px solid var(--secondary);
+            box-shadow: var(--elevated-shadow);
+            transition: transform 0.3s;
+        }
+        
+        .profile-card:hover .profile-img {
+            transform: scale(1.05);
+        }
+        
+        .profile-name {
+            margin-top: 10px;
+            font-weight: 600;
+            font-size: 15px;
+        }
+        
+        /* Quick Actions */
+        .quick-actions {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 15px;
+            padding: 25px 20px;
+        }
+        
+        .action-card {
+            background: white;
+            border-radius: var(--border-radius);
+            padding: 18px 10px;
+            text-align: center;
+            box-shadow: var(--card-shadow);
+            transition: all 0.3s;
+            border: 1px solid #f0f0f0;
+            cursor: pointer;
+        }
+        
+        .action-card:active {
+            transform: translateY(3px);
+            box-shadow: 0 2px 4px rgba(0,0,0,0.05);
+        }
+        
+        .action-icon {
+            width: 50px;
+            height: 50px;
+            background: linear-gradient(135deg, var(--primary), var(--primary-light));
+            color: white;
+            border-radius: 14px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin: 0 auto 12px;
+            font-size: 22px;
+            box-shadow: var(--card-shadow);
+        }
+        
+        .action-title {
+            font-size: 14px;
+            font-weight: 600;
+        }
+        
+        /* Features Grid */
+        .features-section {
+            padding: 10px 20px;
+            background:linear-gradient(135deg, #fff9e6, var(--secondary-light));
+            border-radius: var(--border-radius);
+            margin: 20px;
+            box-shadow: var(--elevated-shadow);
+        }
+        
+        .section-title {
+            font-size: 20px;
+            font-weight: 700;
+            margin: 25px 0 20px;
+            padding-left: 12px;
+            border-left: 5px solid var(--secondary);
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            color: black;
+        }
+        
+        .view-all {
+            font-size: 14px;
+            color: var(--secondary);
+            font-weight: 600;
+        }
+        
+        .features-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 18px;
+        }
+        
+        .feature-card {
+            background: white;
+            border-radius: var(--border-radius);
+            padding: 18px;
+            display: flex;
+            align-items: center;
+            box-shadow: var(--card-shadow);
+            transition: all 0.3s;
+            border: 1px solid #f0f0f0;
+            cursor: pointer;
+        }
+        
+        .feature-card:active {
+            transform: translateY(3px);
+            box-shadow: 0 2px 4px rgba(0,0,0,0.05);
+        }
+        
+        .feature-icon {
+            width: 50px;
+            height: 50px;
+            background: linear-gradient(135deg, var(--primary), var(--primary-light));
+            color: white;
+            border-radius: 12px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin-right: 15px;
+            font-size: 22px;
+            flex-shrink: 0;
+        }
+        
+        .feature-content {
+            flex: 1;
+        }
+        
+        .feature-title {
+            font-weight: 600;
+            font-size: 16px;
+            margin-bottom: 5px;
+        }
+        
+        .feature-desc {
+            font-size: 13px;
+            color: var(--gray);
+        }
+        
+        /* Footer Navigation */
+        .footer-nav {
+            position: fixed;
+            bottom: 0;
+            left: 0;
+            right: 0;
+            background: linear-gradient(135deg, var(--primary), var(--primary-dark));
+            display: flex;
+            padding: 12px 15px;
+            box-shadow: 0 -4px 12px rgba(0,0,0,0.1);
+            max-width: 480px;
+            margin: 0 auto;
+            z-index: 100;
+            border-radius: var(--border-radius) var(--border-radius) 0 0;
+        }
+        
+        .nav-item {
+            flex: 1;
+            text-align: center;
+            padding: 8px 5px;
+            border-radius: 12px;
+            transition: all 0.3s;
+            cursor: pointer;
+            color: white;
+        }
+        
+        .nav-item:active {
+            background: rgba(255, 255, 255, 0.2);
+        }
+        
+        .nav-item.active {
+            color: var(--secondary);
+            background: rgba(255, 255, 255, 0.1);
+        }
+        
+        .nav-icon {
+            font-size: 22px;
+            margin-bottom: 4px;
+        }
+        
+        .nav-label {
+            font-size: 11px;
+        }
+        
+        .nav-item.live-tv {
+            position: relative;
+            flex: 1.2;
+            background: linear-gradient(135deg, #fff9e6, var(--secondary-light));
+            color: var(--primary);
+            border-radius: var(--border-radius);
+            margin-top: -20px;
+            box-shadow: 0 4px 12px rgba(106, 13, 173, 0.4);
+            padding: 10px 5px 10px;
+        }
+        
+        .nav-item.live-tv .nav-icon {
+            font-size: 28px;
+        }
+        
+        .nav-item.live-tv .nav-label {
+            font-weight: 600;
+        }
+        
+        .live-indicator {
+            position: absolute;
+            top: 8px;
+            right: 8px;
+            width: 8px;
+            height: 8px;
+            background: red;
+            border-radius: 50%;
+            animation: pulse 1.5s infinite;
+        }
+        
+        @keyframes pulse {
+            0% { opacity: 1; }
+            50% { opacity: 0.5; }
+            100% { opacity: 1; }
+        }
+        
+        .main-content {
+            padding-bottom: 90px;
+        }
+        
+        /* Media Section */
+        .media-section {
+            padding: 10px 20px;
+        }
+        
+        .media-grid {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 12px;
+        }
+        
+        .media-item {
+            text-align: center;
+            padding: 12px 5px;
+            border-radius: 12px;
+            transition: all 0.3s;
+            cursor: pointer;
+        }
+        
+        .media-item:active {
+            background: #0a0a0a;
+        }
+        
+        .media-icon {
+            width: 80px;
+            height: 80px;
+            background: linear-gradient(135deg, var(--primary), var(--primary-light));
+            color: white;
+            border-radius: 12px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin: 0 auto 10px;
+            font-size: 22px;
+        }
+        
+        .media-title {
+            font-size: 13px;
+            font-weight: 600;
+        }
+        
+        /* Events Section */
+        .events-section {
+            padding: 10px 20px;
+            position: relative;
+        }
+        
+        .events-slider {
+            display: flex;
+            overflow-x: auto;
+            scroll-snap-type: x mandatory;
+            gap: 15px;
+            padding-bottom: 10px;
+            scrollbar-width: none;
+            -ms-overflow-style: none;
+        }
+        
+        .events-slider::-webkit-scrollbar {
+            display: none;
+        }
+        
+        .event-card {
+            background: linear-gradient(135deg, #fff9e6, var(--secondary-light));
+            border-radius: var(--border-radius);
+            padding: 18px;
+            box-shadow: var(--card-shadow);
+            border-left: 5px solid var(--secondary);
+            cursor: pointer;
+            transition: transform 0.3s;
+            position: relative;
+            overflow: hidden;
+            flex: 0 0 85%;
+            scroll-snap-align: start;
+        }
+        
+        .event-card:active {
+            transform: translateY(3px);
+        }
+        
+        .event-badge {
+            position: absolute;
+            top: 10px;
+            right: 10px;
+            background: red;
+            color: white;
+            padding: 4px 8px;
+            border-radius: 20px;
+            font-size: 10px;
+            font-weight: 600;
+        }
+        
+        .event-title {
+            font-weight: 700;
+            font-size: 17px;
+            margin-bottom: 8px;
+            display: flex;
+            align-items: center;
+            color: var(--primary);
+        }
+        
+        .event-title i {
+            margin-right: 8px;
+            color: var(--secondary);
+        }
+        
+        .event-date {
+            font-size: 14px;
+            color: var(--primary);
+            margin-bottom: 10px;
+            display: flex;
+            align-items: center;
+        }
+        
+        .event-date i {
+            margin-right: 6px;
+        }
+        
+        .event-desc {
+            font-size: 14px;
+            color: var(--dark);
+        }
+        
+        .slider-indicator {
+            display: flex;
+            justify-content: center;
+            gap: 6px;
+            margin-top: 15px;
+        }
+        
+        .slider-dot {
+            width: 8px;
+            height: 8px;
+            border-radius: 50%;
+            background: #ddd;
+            transition: all 0.3s;
+        }
+        
+        .slider-dot.active {
+            background: var(--primary);
+            transform: scale(1.2);
+        }
+        
+        /* Menu Overlay */
+        .menu-overlay {
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: rgba(0, 0, 0, 0.7);
+            display: flex;
+            align-items: flex-end;
+            z-index: 1000;
+            opacity: 0;
+            visibility: hidden;
+            transition: all 0.3s;
+        }
+        
+        .menu-overlay.active {
+            opacity: 1;
+            visibility: visible;
+        }
+        
+        .menu-content {
+            background: white;
+            width: 100%;
+            border-radius: var(--border-radius) var(--border-radius) 0 0;
+            padding: 30px 20px;
+            transform: translateY(100%);
+            transition: transform 0.3s;
+        }
+        
+        .menu-overlay.active .menu-content {
+            transform: translateY(0);
+        }
+        
+        .menu-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 25px;
+        }
+        
+        .menu-title {
+            font-size: 22px;
+            font-weight: 700;
+        }
+        
+        .close-menu {
+            background: #f1f5f9;
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+        }
+        
+        .menu-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 20px;
+        }
+        
+        .menu-item {
+            text-align: center;
+            padding: 15px 10px;
+            border-radius: 12px;
+            transition: all 0.3s;
+            cursor: pointer;
+        }
+        
+        .menu-item:active {
+            background: #f1f5f9;
+        }
+        
+        .menu-icon {
+            width: 50px;
+            height: 50px;
+            background: linear-gradient(135deg, var(--primary), var(--primary-light));
+            color: white;
+            border-radius: 12px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin: 0 auto 10px;
+            font-size: 22px;
+        }
+        
+        .menu-label {
+            font-size: 13px;
+            font-weight: 600;
+        }
+        
+        /* Page Content */
+        .page-content {
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            background: white;
+            min-height: 100%;
+            z-index: 50;
+            transform: translateX(100%);
+            transition: transform 0.3s;
+            padding: 20px;
+            padding-top: 80px;
+            overflow-y: auto;
+        }
+        
+        .page-content.active {
+            transform: translateX(0);
+        }
+        
+        .page-header {
+            display: flex;
+            align-items: center;
+            margin-bottom: 25px;
+        }
+        
+        .back-button {
+            width: 40px;
+            height: 40px;
+            background: #f1f5f9;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin-right: 15px;
+            cursor: pointer;
+        }
+        
+        .page-title {
+            font-size: 24px;
+            font-weight: 700;
+        }
+        
+        /* Notification Panel */
+        .notification-panel {
+            position: absolute;
+            top: 70px;
+            right: 20px;
+            width: 300px;
+            background: white;
+            border-radius: var(--border-radius);
+            box-shadow: var(--elevated-shadow);
+            z-index: 200;
+            opacity: 0;
+            visibility: hidden;
+            transform: translateY(-10px);
+            transition: all 0.3s;
+            padding: 20px;
+        }
+        
+        .notification-panel.active {
+            opacity: 1;
+            visibility: visible;
+            transform: translateY(0);
+        }
+        
+        .notification-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 15px;
+            padding-bottom: 10px;
+            border-bottom: 1px solid #e2e8f0;
+        }
+        
+        .notification-title {
+            font-size: 18px;
+            font-weight: 700;
+        }
+        
+        .notification-clear {
+            font-size: 14px;
+            color: var(--primary);
+            font-weight: 600;
+            cursor: pointer;
+        }
+        
+        .notification-item {
+            padding: 12px 0;
+            border-bottom: 1px solid #f1f5f9;
+            display: flex;
+            align-items: flex-start;
+        }
+        
+        .notification-item:last-child {
+            border-bottom: none;
+        }
+        
+        .notification-icon {
+            width: 36px;
+            height: 36px;
+            background: #f1f5f9;
+            border-radius: 10px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin-right: 12px;
+            flex-shrink: 0;
+            color: var(--primary);
+        }
+        
+        .notification-content {
+            flex: 1;
+        }
+        
+        .notification-text {
+            font-size: 14px;
+            margin-bottom: 4px;
+        }
+        
+        .notification-time {
+            font-size: 12px;
+            color: var(--gray);
+        }
+        
+        /* Profile Page */
+        .profile-page {
+            text-align: center;
+            padding: 20px;
+        }
+        
+        .profile-avatar {
+            width: 100px;
+            height: 100px;
+            border-radius: 50%;
+            object-fit: cover;
+            border: 4px solid var(--secondary);
+            margin: 0 auto 20px;
+            box-shadow: var(--elevated-shadow);
+        }
+        
+        .profile-name {
+            font-size: 22px;
+            font-weight: 700;
+            margin-bottom: 8px;
+        }
+        
+        .profile-email {
+            color: var(--gray);
+            margin-bottom: 25px;
+        }
+        
+        .profile-stats {
+            display: flex;
+            justify-content: space-around;
+            margin-bottom: 30px;
+        }
+        
+        .stat-item {
+            text-align: center;
+        }
+        
+        .stat-value {
+            font-size: 20px;
+            font-weight: 700;
+            color: var(--primary);
+        }
+        
+        .stat-label {
+            font-size: 14px;
+            color: var(--gray);
+        }
+        
+        .profile-actions {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 15px;
+            margin-top: 20px;
+        }
+        
+        .profile-action {
+            background: white;
+            border-radius: 12px;
+            padding: 15px;
+            text-align: center;
+            box-shadow: var(--card-shadow);
+            cursor: pointer;
+            transition: all 0.3s;
+        }
+        
+        .profile-action:active {
+            transform: translateY(3px);
+        }
+        
+        .profile-action i {
+            font-size: 24px;
+            color: var(--primary);
+            margin-bottom: 8px;
+        }
+        
+        .profile-action span {
+            font-size: 14px;
+            font-weight: 600;
+        }
+        
+        /* Form Styles */
+        .form-container {
+            padding: 20px;
+        }
+        
+        .form-group {
+            margin-bottom: 20px;
+        }
+        
+        .form-label {
+            display: block;
+            margin-bottom: 8px;
+            font-weight: 600;
+            font-size: 14px;
+        }
+        
+        .form-input {
+            width: 100%;
+            padding: 12px 15px;
+            border: 1px solid #e2e8f0;
+            border-radius: 10px;
+            font-size: 16px;
+            transition: all 0.3s;
+        }
+        
+        .form-input:focus {
+            outline: none;
+            border-color: var(--primary);
+            box-shadow: 0 0 0 3px rgba(106, 13, 173, 0.1);
+        }
+        
+        .submit-button {
+            width: 100%;
+            background: linear-gradient(135deg, var(--primary), var(--primary-light));
+            color: white;
+            border: none;
+            border-radius: 10px;
+            padding: 15px;
+            font-size: 16px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s;
+            margin-top: 10px;
+        }
+        
+        .submit-button:active {
+            transform: translateY(2px);
+        }
+        
+        /* YouTube Integration */
+        .youtube-container {
+            position: relative;
+            width: 100%;
+            height: 0;
+            padding-bottom: 56.25%; /* 16:9 aspect ratio */
+            margin-bottom: 20px;
+        }
+        
+        .youtube-iframe {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            border-radius: 12px;
+        }
+        
+        /* Contact Floating Button */
+        .contact-float {
+            position: fixed;
+            bottom: 100px;
+            right: 20px;
+            width: 60px;
+            height: 60px;
+            background: linear-gradient(135deg, var(--primary), var(--primary-light));
+            color: white;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            box-shadow: var(--elevated-shadow);
+            z-index: 90;
+            cursor: pointer;
+            transition: all 0.3s;
+        }
+        
+        .contact-float:active {
+            transform: scale(0.95);
+        }
+        
+        .contact-float i {
+            font-size: 24px;
+        }
+        
+        /* Contact Page Icon */
+        .contact-page-icon {
+            position: absolute;
+            top: 25px;
+            right: 70px;
+            width: 40px;
+            height: 40px;
+            background: rgba(255, 255, 255, 0.2);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            transition: all 0.3s;
+        }
+        
+        .contact-page-icon:active {
+            transform: scale(0.95);
+        }
+        
+        /* Young Holy Team Section */
+        .young-holy-team {
+            padding: 10px 20px;
+        }
+        
+        .young-holy-team .feature-card {
+            background: linear-gradient(135deg, #4a81db, #e7e7c1);
+            border-left: 5px solid #2E6EB5;
+        }
+        
+        .young-holy-team .feature-icon {
+            background: linear-gradient(135deg, #2E6EB5, #5D3A9B);
+        }
+        
+        /* Ministers Section */
+        .ministers-section {
+            padding: 10px 20px;
+        }
+        
+        .ministers-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 15px;
+        }
+        
+        .minister-card {
+            text-align: center;
+            padding: 15px 10px;
+            border-radius: 12px;
+            background: white;
+            box-shadow: var(--card-shadow);
+            transition: all 0.3s;
+            cursor: pointer;
+        }
+        
+        .minister-card:active {
+            transform: translateY(3px);
+            box-shadow: 0 2px 4px rgba(0,0,0,0.05);
+        }
+        
+        .minister-img {
+            width: 90px;
+            height: 90px;
+            border-radius: 12px;
+            object-fit: cover;
+            border: 2px solid var(--secondary);
+            margin: 0 auto 10px;
+        }
+        
+        .minister-name {
+            font-size: 14px;
+            font-weight: 600;
+            margin-bottom: 5px;
+        }
+        
+        .minister-role {
+            font-size: 12px;
+            color: var(--gray);
+        }
+        
+        /* Responsive improvements */
+        @media (max-width: 400px) {
+            .logo {
+                font-size: 16px;
+            }
+            
+            .profile-img {
+                width: 90px;
+                height: 90px;
+            }
+            
+            .media-grid {
+                grid-template-columns: repeat(2, 1fr);
+                gap: 15px;
+            }
+            
+            .features-grid {
+                grid-template-columns: 1fr;
+            }
+            
+            .quick-actions {
+                grid-template-columns: repeat(2, 1fr);
+            }
+            
+            .notification-panel {
+                width: 280px;
+                right: 10px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Splash Screen -->
+    <div class="splash-screen" id="splashScreen">
+        <div class="splash-logo">
+            <i class="fas fa-cross"></i>
+            <div class="splash-title">John Wesly Ministries</div>
+        </div>
+        <div class="splash-tagline">Growing in Faith, Serving with Love</div>
+        <div class="splash-loader"></div>
+    </div>
+
+    <div class="app-container">
+        <!-- Header Section -->
+        <div class="header">
+            <div class="header-top">
+                <div class="logo-container">
+                    <div class="logo">
+                        <i class="fas fa-cross"></i>
+                        John Wesly Ministries
+                    </div>
+                </div>
+                <div class="header-icons">
+                    <div class="contact-page-icon" onclick="openPage('contact')">
+                        <i class="fas fa-phone-alt"></i>
+                    </div>
+                    <div class="header-icon" onclick="toggleNotifications()">
+                        <i class="fas fa-bell"></i>
+                        <div class="notification-badge"></div>
+                    </div>
+                </div>
+            </div>
+            <div class="tagline">Growing in Faith, Serving with Love</div>
+            
+            <!-- Profile Section -->
+            <div class="profile-section">
+                <div class="profile-card" onclick="openPage('john-wesly')">
+                    <img src="./john.jpg" alt="John Wesly" class="profile-img">
+                    <div class="profile-name">John Wesly</div>
+                </div>
+                <div class="profile-card" onclick="openPage('blesie-wesly')">
+                    <img src="./blessi.jpg" alt="Blesie Wesly" class="profile-img">
+                    <div class="profile-name">Blesie Wesly</div>
+                </div>
+            </div>
+        </div>
+        
+        <!-- Notification Panel -->
+        <div class="notification-panel" id="notificationPanel">
+            <div class="notification-header">
+                <div class="notification-title">Notifications</div>
+                <div class="notification-clear" onclick="clearNotifications()">Clear All</div>
+            </div>
+            <div class="notification-list">
+                <div class="notification-item">
+                    <div class="notification-icon">
+                        <i class="fas fa-video"></i>
+                    </div>
+                    <div class="notification-content">
+                        <div class="notification-text">New sermon uploaded: Finding Peace in Troubled Times</div>
+                        <div class="notification-time">2 hours ago</div>
+                    </div>
+                </div>
+                <div class="notification-item">
+                    <div class="notification-icon">
+                        <i class="fas fa-tv"></i>
+                    </div>
+                    <div class="notification-content">
+                        <div class="notification-text">Live TV starting in 15 minutes: Sunday Service</div>
+                        <div class="notification-time">5 hours ago</div>
+                    </div>
+                </div>
+                <div class="notification-item">
+                    <div class="notification-icon">
+                        <i class="fas fa-bible"></i>
+                    </div>
+                    <div class="notification-content">
+                        <div class="notification-text">Daily devotion updated: John 3:16 - God's Love</div>
+                        <div class="notification-time">1 day ago</div>
+                    </div>
+                </div>
+                <div class="notification-item">
+                    <div class="notification-icon">
+                        <i class="fas fa-birthday-cake"></i>
+                    </div>
+                    <div class="notification-content">
+                        <div class="notification-text">Birthday wishes from John Wesly Ministries!</div>
+                        <div class="notification-time">2 days ago</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+        
+        <div class="main-content">
+            <!-- Events Section (Moved to top) -->
+            <div class="events-section">
+                <h2 class="section-title">
+                    Upcoming Events
+                    <span class="view-all" onclick="openPage('events')">View All</span>
+                </h2>
+                <div class="events-slider" id="eventsSlider">
+                    <div class="event-card" onclick="openPage('john-wesley-foundation')">
+                        <div class="event-badge">Featured</div>
+                        <div class="event-title">
+                            <i class="fas fa-calendar-alt"></i>
+                            John Wesley Foundation Conference
+                        </div>
+                        <div class="event-date">
+                            <i class="far fa-clock"></i> June 15-17, 2023
+                        </div>
+                        <div class="event-desc">Annual gathering for spiritual renewal and fellowship with special guests from across the country.</div>
+                    </div>
+                    <div class="event-card" onclick="openPage('school-of-evangelism')">
+                        <div class="event-badge">New</div>
+                        <div class="event-title">
+                            <i class="fas fa-calendar-alt"></i>
+                            School of Evangelism Workshop
+                        </div>
+                        <div class="event-date">
+                            <i class="far fa-clock"></i> July 5, 2023
+                        </div>
+                        <div class="event-desc">Training session for effective evangelism techniques and outreach strategies.</div>
+                    </div>
+                    <div class="event-card" onclick="openPage('youth-conference')">
+                        <div class="event-badge">Coming Soon</div>
+                        <div class="event-title">
+                            <i class="fas fa-calendar-alt"></i>
+                            Youth Conference 2023
+                        </div>
+                        <div class="event-date">
+                            <i class="far fa-clock"></i> August 10-12, 2023
+                        </div>
+                        <div class="event-desc">Empowering the next generation of Christian leaders through worship, teaching, and fellowship.</div>
+                    </div>
+                </div>
+                <div class="slider-indicator">
+                    <div class="slider-dot active" data-index="0"></div>
+                    <div class="slider-dot" data-index="1"></div>
+                    <div class="slider-dot" data-index="2"></div>
+                </div>
+            </div>
+            
+            <!-- Media Section (Moved below Events) -->
+            <div class="media-section">
+                <h2 class="section-title">
+                    Media
+                    <!-- <span class="view-all" onclick="openPage('media')">View All</span> -->
+                </h2>
+                <div class="media-grid">
+                    <div class="media-item" onclick="openPage('audio-songs')">
+                        <div class="media-icon">
+                            <i class="fas fa-music"></i>
+                        </div>
+                        <div class="media-title">Audio Songs</div>
+                    </div>
+                    <div class="media-item" onclick="openPage('video-sermons')">
+                        <div class="media-icon">
+                            <i class="fas fa-video"></i>
+                        </div>
+                        <div class="media-title">Video Sermons</div>
+                    </div>
+                    <div class="media-item" onclick="openPage('song-lyrics')">
+                        <div class="media-icon">
+                            <i class="fas fa-file-alt"></i>
+                        </div>
+                        <div class="media-title">Song Lyrics</div>
+                    </div>
+                    <div class="media-item" onclick="openPage('photo-gallery')">
+                        <div class="media-icon">
+                            <i class="fas fa-images"></i>
+                        </div>
+                        <div class="media-title">Photo Gallery</div>
+                    </div>
+                </div>
+            </div>
+            
+
+
+ <!-- Media Section (Moved below Events) -->
+            <div class="media-section">
+                <h2 class="section-title">
+                    Ministries
+                    <!-- <span class="view-all" onclick="openPage('media')">View All</span> -->
+                </h2>
+                <div class="media-grid">
+                    <div class="media-item" onclick="openPage('audio-songs')">
+                        <div class="media-icon">
+                            <i class="fas fa-church"></i>
+                        </div>
+                        <div class="media-title">Christ Worship Centre</div>
+                    </div>
+                    <div class="media-item" onclick="openPage('video-sermons')">
+                        <div class="media-icon">
+                              <i class="fas fa-users"></i>
+                        </div>
+                        <div class="media-title">Pastors League of India</div>
+                    </div>
+                    <div class="media-item" onclick="openPage('song-lyrics')">
+                        <div class="media-icon">
+                         <i class="fas fa-graduation-cap"></i>
+                        </div>
+                        <div class="media-title">School of Evangelism</div>
+                    </div>
+                    <div class="media-item" onclick="openPage('photo-gallery')">
+                        <div class="media-icon">
+                       <i class="fas fa-hands-helping"></i>
+                        </div>
+                        <div class="media-title">Young Holy Team</div>
+                    </div>
+                </div>
+            </div>
+            
+
+
+
+
+
+            
+            <!-- Young Holy Team Section -->
+            <div class="young-holy-team">
+             
+                <div class="feature-card" onclick="openPage('JW')">
+                    <div class="feature-icon">
+                        <i class="fas fa-users"></i>
+                    </div>
+                    <div class="feature-content">
+                        <div class="feature-title">JW Foundation</div>
+                        <div class="feature-desc">Supporting communities</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+        
+        <!-- Contact Floating Button -->
+        <div class="contact-float" onclick="openPage('contact')">
+            <i class="fas fa-phone-alt"></i>
+        </div>
+        
+        <!-- Footer Navigation -->
+        <div class="footer-nav">
+            <div class="nav-item active" onclick="openPage('home')">
+                <div class="nav-icon">
+                    <i class="fas fa-home"></i>
+                </div>
+                <div class="nav-label">Home</div>
+            </div>
+            <div class="nav-item" onclick="openPage('prayer-request')">
+                <div class="nav-icon">
+                    <i class="fas fa-pray"></i>
+                </div>
+                <div class="nav-label">Prayer</div>
+            </div>
+            <div class="nav-item live-tv" onclick="openPage('live-tv')">
+                <div class="live-indicator"></div>
+                <div class="nav-icon">
+                    <i class="fas fa-tv"></i>
+                </div>
+                <div class="nav-label">Live TV</div>
+            </div>
+            <div class="nav-item" onclick="openPage('donate')">
+                <div class="nav-icon">
+                    <i class="fas fa-seedling"></i>
+                </div>
+                <div class="nav-label">Sow Seed</div>
+            </div>
+            <div class="nav-item" onclick="openPage('profile')">
+                <div class="nav-icon">
+                    <i class="fas fa-user"></i>
+                </div>
+                <div class="nav-label">Profile</div>
+            </div>
+        </div>
+        
+        <!-- Menu Overlay -->
+        <div class="menu-overlay" id="menuOverlay">
+            <div class="menu-content">
+                <div class="menu-header">
+                    <div class="menu-title">All Features</div>
+                    <div class="close-menu" onclick="closeMenu()">
+                        <i class="fas fa-times"></i>
+                    </div>
+                </div>
+                <div class="menu-grid">
+                    <div class="menu-item" onclick="openPage('daily-devotion')">
+                        <div class="menu-icon">
+                            <i class="fas fa-bible"></i>
+                        </div>
+                        <div class="menu-label">Daily Devotion</div>
+                    </div>
+                    <div class="menu-item" onclick="openPage('christ-worship-centre')">
+                        <div class="menu-icon">
+                            <i class="fas fa-church"></i>
+                        </div>
+                        <div class="menu-label">CWC Branches</div>
+                    </div>
+                    <div class="menu-item" onclick="openPage('pastors-league')">
+                        <div class="menu-icon">
+                            <i class="fas fa-users"></i>
+                        </div>
+                        <div class="menu-label">Pastors League</div>
+                    </div>
+                    <div class="menu-item" onclick="openPage('school-of-evangelism')">
+                        <div class="menu-icon">
+                            <i class="fas fa-graduation-cap"></i>
+                        </div>
+                        <div class="menu-label">Evangelism School</div>
+                    </div>
+                    <div class="menu-item" onclick="openPage('christian-articles')">
+                        <div class="menu-icon">
+                            <i class="fas fa-book-open"></i>
+                        </div>
+                        <div class="menu-label">Articles</div>
+                    </div>
+                    <div class="menu-item" onclick="openPage('events')">
+                        <div class="menu-icon">
+                            <i class="fas fa-calendar-alt"></i>
+                        </div>
+                        <div class="menu-label">Events</div>
+                    </div>
+                    <div class="menu-item" onclick="openPage('john-wesley-foundation')">
+                        <div class="menu-icon">
+                            <i class="fas fa-hands-helping"></i>
+                        </div>
+                        <div class="menu-label">JW Foundation</div>
+                    </div>
+                    <div class="menu-item" onclick="openPage('audio-songs')">
+                        <div class="menu-icon">
+                            <i class="fas fa-music"></i>
+                        </div>
+                        <div class="menu-label">Audio Songs</div>
+                    </div>
+                    <div class="menu-item" onclick="openPage('video-sermons')">
+                        <div class="menu-icon">
+                            <i class="fas fa-video"></i>
+                        </div>
+                        <div class="menu-label">Video Sermons</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+        
+        <!-- Page Content -->
+        <div class="page-content" id="pageContent">
+            <div class="page-header">
+                <div class="back-button" onclick="closePage()">
+                    <i class="fas fa-arrow-left"></i>
+                </div>
+                <div class="page-title" id="pageTitle">Page Title</div>
+            </div>
+            <div id="pageBody">
+                <!-- Page content will be loaded here -->
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // Show splash screen for 3 seconds then fade out
+        window.addEventListener('load', function() {
+            setTimeout(function() {
+                document.getElementById('splashScreen').style.opacity = '0';
+                setTimeout(function() {
+                    document.getElementById('splashScreen').style.display = 'none';
+                }, 500);
+            }, 3000);
+        });
+        
+        // Navigation functions
+        function openPage(page) {
+            const pageContent = document.getElementById('pageContent');
+            const pageTitle = document.getElementById('pageTitle');
+            const pageBody = document.getElementById('pageBody');
+            
+            // Set page title and content based on the page
+            switch(page) {
+                case 'home':
+                    closePage();
+                    return;
+                case 'john-wesly':
+                    pageTitle.textContent = 'Dr. John Wesly';
+                    pageBody.innerHTML = `
+                        <div style="padding: 20px;">
+                            <img src="./john.jpg" alt="John Wesly" style="width: 100%; border-radius: 12px; margin-bottom: 20px;">
+                            <h3 style="margin-bottom: 15px; color: var(--primary);">About Dr. John Wesly</h3>
+                            <p style="margin-bottom: 15px;">Dr. John Wesly was born and brought up in a Good Christian family. His parents Pastor Joseph Vijaya Kumar and Satya Vijaya Kumar got saved from Hindu backgrounds and they established Christ Worship Centre in the year 1980 in Rajahmundry, India.</p>
+                            <p style="margin-bottom: 15px;">John Wesly was encountered by Jesus and accepted Him as his personal saviour at the age of fifteen. He wanted to do a job and earn money to support his parent's ministry until he received a higher call from God through Haggai 2:23. He waited on the Lord patiently and when he was sure of His calling in various ways, he dedicated himself and started ministry at a very young age of 19.</p>
+                            <p style="margin-bottom: 15px;">He recognized that God called him to shine the light of His love, salvation and deliverance into the people's lives so that they can be free to enjoy their God-given inheritance.</p>
+                            <p style="margin-bottom: 15px;">John Wesly is the founder and director of John Wesly International Ministries and Young Holy Team which are reaching millions around the world. He is an enthusiastic preacher, singer and composer. He travelled hundreds of villages and cities with the Gospel of Jesus Christ and received millions salvation decision cards. God took him to more than 90 countries to share His word.</p>
+                            <p style="margin-bottom: 15px;">His preaching has a unique concept and presentation. He preaches not only in large crusades but also in streets and marketplaces.</p>
+                            <p style="margin-bottom: 15px;">He has composed many beautiful and melodious songs enriched with love of God which transforms the minds and hearts of those who hear them. God enables him to write books and articles which impact people to make good decisions for God. He writes articles for the Christian news papers and a magazine called Krupa Vaartha- Bible Wonders which has been reaching, touching and teaching many lives and homes.</p>
+                            <p style="margin-bottom: 15px;">He makes Christian short films, documentaries and showing them in the rural and urban areas captivating the minds of many people and leading them into the love of Christ. The scientific and historical proofs about the Bible shown by him in the meetings have brought astonishing number of non-Christians and atheists into Christ.</p>
+                            <p style="margin-bottom: 15px;">He is the Pastor of "Christ Worship Centre" where many people are experiencing the power of God. He helps his father Pastor. Joseph Vijaya kumar in every aspect by giving his full cooperation.</p>
+                            <p style="margin-bottom: 15px;">He encourages students to study well and he himself set up a good example by completing his Masters degree in mathematics. He completed his Doctorate in theology from Newburgh Theological University, Indiana, USA and was awarded Honorary Doctorates from Christian universities for his fruitful ministry.</p>
+                            <p style="margin-bottom: 15px;">His teachings encourage everyone to meditate the Bible as he portrays the importance of this holy book in a magnificent manner along with scientific, historical and philosophical truths. His desire to reach the masses through the media led him to start a program called Bible Wonders which has not only attracted a lot to Christ but also instincts them to read this precious Word daily.</p>
+                            <p style="margin-bottom: 15px;">In the year 2012, He got married to Blessie Selah, a Pastor's daughter who worked with TCS, Denver, USA. She is also committed for the ministry of God. Almighty God blessed her with lot of Spiritual gifts. She resigned her secured Job in America and serving the Lord full time along with Dr Wesly. God blessed both of them with three daughters Dhanya, Nithya and Prasastha.</p>
+                            <p style="margin-bottom: 15px;">Dr John Wesly is the founder and Chairman of John Wesly international Ministries, Young Holy Team, Bible Wonders Media Ministries, Gospel Explosion, Divine Wisdom Bible College, Dhanya Charitable Trust, John Wesly Foundation and Shekena Publications and Pastors League of India. He constantly encourages young people to use their spiritual gifts in the ministry of God. He believes that GOD always uses ordinary people to accomplish extra ordinary tasks.</p>
+                        </div>
+                    `;
+                    break;
+                case 'blesie-wesly':
+                    pageTitle.textContent = 'Mrs. Blessie Wesly';
+                    pageBody.innerHTML = `
+                        <div style="padding: 20px;">
+                            <img src="./blessi.jpg" alt="Blessie Wesly" style="width: 100%; border-radius: 12px; margin-bottom: 20px;">
+                            <h3 style="margin-bottom: 15px; color: var(--primary);">About Mrs. Blessie Wesly</h3>
+                            <p style="margin-bottom: 15px;">Mrs Blessie Wesly is born and brought up in a Christian family. She accepted Jesus as her personal Savior at the age of 14. She worked as a software engineer for a software company both in Hyderabad and USA.</p>
+                            <p style="margin-bottom: 15px;">After she got married to Dr John Wesly in 2012, She resigned her job and is now in full time ministry along with her husband.</p>
+                            <p style="margin-bottom: 15px;">She is a wonderful singer, preacher, writer and also a youth counsellor. Her messages are inspiring many women, young people and children to live a godly life.</p>
+                            <p style="margin-bottom: 15px;">Blessie Wesly actively participates in various ministry activities and supports her husband in the global outreach of John Wesly Ministries. Her compassionate approach and dedication to serving others have made her a beloved figure in the ministry community.</p>
+                        </div>
+                    `;
+                    break;
+                case 'young-holy-team':
+                    pageTitle.textContent = 'Young Holy Team';
+                    pageBody.innerHTML = `
+                        <div style="padding: 20px;">
+                            <img src="https://images.unsplash.com/photo-1549068104-5e6ad3a13e8d?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=800&q=80" alt="Young Holy Team" style="width: 100%; border-radius: 12px; margin-bottom: 20px;">
+                            <h3 style="margin-bottom: 15px; color: var(--primary);">About Young Holy Team</h3>
+                            <p style="margin-bottom: 15px;">The Young Holy Team is the vibrant youth ministry of John Wesly Ministries, dedicated to engaging the next generation through faith, fellowship, and service.</p>
+                            <p style="margin-bottom: 15px;">Our mission is to empower young people to live out their faith in practical ways, develop leadership skills, and make a positive impact in their communities.</p>
+                            <h4 style="margin: 20px 0 10px; color: var(--primary);">Ministry Activities</h4>
+                            <ul style="padding-left: 20px; margin-bottom: 20px;">
+                                <li>Youth Bible Study and Fellowship</li>
+                                <li>Leadership Development Programs</li>
+                                <li>Community Service Projects</li>
+                                <li>Creative Arts and Worship</li>
+                                <li>Mission Trips and Outreach</li>
+                            </ul>
+                            <div style="background: #f8fafc; padding: 15px; border-radius: 10px; margin-top: 20px;">
+                                <h4 style="margin-bottom: 10px; color: var(--primary);">Join Our Team</h4>
+                                <p>If you're between 13-30 years old and want to grow in your faith while serving others, we'd love to have you join the Young Holy Team!</p>
+                                <button class="submit-button" style="margin-top: 15px;">Join Now</button>
+                            </div>
+                        </div>
+                    `;
+                    break;
+                case 'john-wesley-foundation':
+                    pageTitle.textContent = 'John Wesley Foundation';
+                    pageBody.innerHTML = '<p style="padding: 20px;">John Wesley Foundation content will appear here.</p>';
+                    break;
+                case 'prayer-request':
+                    pageTitle.textContent = 'Prayer Request';
+                    pageBody.innerHTML = `
+                        <div class="form-container">
+                            <div class="form-group">
+                                <label class="form-label">Full Name</label>
+                                <input type="text" class="form-input" placeholder="Enter your full name">
+                            </div>
+                            <div class="form-group">
+                                <label class="form-label">Phone Number</label>
+                                <input type="tel" class="form-input" placeholder="Enter your phone number">
+                            </div>
+                            <div class="form-group">
+                                <label class="form-label">Email Address</label>
+                                <input type="email" class="form-input" placeholder="Enter your email">
+                            </div>
+                            <div class="form-group">
+                                <label class="form-label">Location</label>
+                                <input type="text" class="form-input" placeholder="Enter your location">
+                            </div>
+                            <div class="form-group">
+                                <label class="form-label">Prayer Request</label>
+                                <textarea class="form-input" rows="5" placeholder="Please share your prayer request"></textarea>
+                            </div>
+                            <button class="submit-button">Submit Prayer Request</button>
+                        </div>
+                    `;
+                    break;
+                case 'donate':
+                    pageTitle.textContent = 'Sow Your Seed';
+                    pageBody.innerHTML = `
+                        <div class="form-container">
+                            <div style="text-align: center; margin-bottom: 20px;">
+                                <i class="fas fa-seedling" style="font-size: 48px; color: var(--secondary); margin-bottom: 15px;"></i>
+                                <h3 style="color: var(--primary); margin-bottom: 10px;">Sow Your Seed</h3>
+                                <p style="color: var(--gray);">Your generous donation helps spread the Gospel and support our ministry efforts.</p>
+                            </div>
+                            <div class="form-group">
+                                <label class="form-label">Donation Amount</label>
+                                <input type="number" class="form-input" placeholder="Enter amount">
+                            </div>
+                            <div class="form-group">
+                                <label class="form-label">Payment Method</label>
+                                <select class="form-input">
+                                    <option>Credit/Debit Card</option>
+                                    <option>Bank Transfer</option>
+                                    <option>UPI Payment</option>
+                                </select>
+                            </div>
+                            <button class="submit-button">Proceed to Payment</button>
+                        </div>
+                    `;
+                    break;
+                case 'live-tv':
+                    pageTitle.textContent = 'Live TV';
+                    pageBody.innerHTML = `
+                        <div style="padding: 20px;">
+                            <div class="youtube-container">
+                                <iframe class="youtube-iframe" src="https://www.youtube.com/embed/live_stream?channel=UCv2R-kcISX9M2t0XSFgJv6Q" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>
+                            </div>
+                            <h3 style="margin-bottom: 10px;">John Wesly Ministries Live</h3>
+                            <p style="color: var(--gray); margin-bottom: 20px;">Join us for our live Sunday service every week at 10:00 AM</p>
+                            <div style="background: #f8fafc; padding: 15px; border-radius: 10px; margin-top: 20px;">
+                                <h4 style="margin-bottom: 10px; color: var(--primary);">Upcoming Live Events</h4>
+                                <ul style="padding-left: 20px;">
+                                    <li>Sunday Service - 10:00 AM</li>
+                                    <li>Bible Study - Wednesday 7:00 PM</li>
+                                    <li>Prayer Meeting - Friday 6:00 AM</li>
+                                </ul>
+                            </div>
+                        </div>
+                    `;
+                    break;
+                case 'contact':
+                    pageTitle.textContent = 'Contact Us';
+                    pageBody.innerHTML = `
+                        <div style="padding: 20px;">
+                            <div style="background: #f8fafc; padding: 20px; border-radius: 12px; margin-bottom: 20px;">
+                                <h3 style="margin-bottom: 15px; color: var(--primary);">Get In Touch</h3>
+                                <div style="display: flex; align-items: center; margin-bottom: 15px;">
+                                    <i class="fas fa-map-marker-alt" style="color: var(--primary); margin-right: 10px;"></i>
+                                    <span>123 Ministry Street, Faith City, FC 12345</span>
+                                </div>
+                                <div style="display: flex; align-items: center; margin-bottom: 15px;">
+                                    <i class="fas fa-phone" style="color: var(--primary); margin-right: 10px;"></i>
+                                    <span>+1 (555) 123-4567</span>
+                                </div>
+                                <div style="display: flex; align-items: center; margin-bottom: 15px;">
+                                    <i class="fas fa-envelope" style="color: var(--primary); margin-right: 10px;"></i>
+                                    <span>info@johnweslyministries.com</span>
+                                </div>
+                            </div>
+                            
+                            <h3 style="margin-bottom: 15px; color: var(--primary);">Send us a Message</h3>
+                            <div class="form-group">
+                                <label class="form-label">Your Name</label>
+                                <input type="text" class="form-input" placeholder="Enter your name">
+                            </div>
+                            <div class="form-group">
+                                <label class="form-label">Email Address</label>
+                                <input type="email" class="form-input" placeholder="Enter your email">
+                            </div>
+                            <div class="form-group">
+                                <label class="form-label">Message</label>
+                                <textarea class="form-input" rows="5" placeholder="Enter your message"></textarea>
+                            </div>
+                            <button class="submit-button">Send Message</button>
+                        </div>
+                    `;
+                    break;
+                case 'profile':
+                    pageTitle.textContent = 'My Profile';
+                    pageBody.innerHTML = `
+                        <div class="profile-page">
+                            <img src="https://images.unsplash.com/photo-1472099645785-5658abf4ff4e?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=300&q=80" alt="User" class="profile-avatar">
+                            <div class="profile-name">David Johnson</div>
+                            <div class="profile-email">david.johnson@example.com</div>
+                            
+                            <div class="profile-stats">
+                                <div class="stat-item">
+                                    <div class="stat-value">12</div>
+                                    <div class="stat-label">Prayers</div>
+                                </div>
+                                <div class="stat-item">
+                                    <div class="stat-value">5</div>
+                                    <div class="stat-label">Donations</div>
+                                </div>
+                                <div class="stat-item">
+                                    <div class="stat-value">23</div>
+                                    <div class="stat-label">Devotions</div>
+                                </div>
+                            </div>
+                            
+                            <div class="profile-actions">
+                                <div class="profile-action" onclick="openPage('store')">
+                                    <i class="fas fa-store"></i>
+                                    <span>Store</span>
+                                </div>
+                                <div class="profile-action" onclick="openPage('settings')">
+                                    <i class="fas fa-cog"></i>
+                                    <span>Settings</span>
+                                </div>
+                                <div class="profile-action" onclick="openPage('donation-history')">
+                                    <i class="fas fa-history"></i>
+                                    <span>Donation History</span>
+                                </div>
+                                <div class="profile-action" onclick="openPage('help')">
+                                    <i class="fas fa-question-circle"></i>
+                                    <span>Help & Support</span>
+                                </div>
+                            </div>
+                        </div>
+                    `;
+                    break;
+                default:
+                    pageTitle.textContent = 'Page';
+                    pageBody.innerHTML = '<p style="padding: 20px;">Page content will appear here.</p>';
+            }
+            
+            pageContent.classList.add('active');
+            closeMenu();
+            closeNotifications();
+        }
+        
+        function closePage() {
+            document.getElementById('pageContent').classList.remove('active');
+        }
+        
+        function openMenu() {
+            document.getElementById('menuOverlay').classList.add('active');
+        }
+        
+        function closeMenu() {
+            document.getElementById('menuOverlay').classList.remove('active');
+        }
+        
+        function toggleNotifications() {
+            const panel = document.getElementById('notificationPanel');
+            panel.classList.toggle('active');
+        }
+        
+        function closeNotifications() {
+            document.getElementById('notificationPanel').classList.remove('active');
+        }
+        
+        function clearNotifications() {
+            alert('All notifications cleared');
+            closeNotifications();
+        }
+        
+        // Events slider functionality
+        function initEventsSlider() {
+            const slider = document.getElementById('eventsSlider');
+            const dots = document.querySelectorAll('.slider-dot');
+            let currentIndex = 0;
+            
+            // Auto slide every 5 seconds
+            setInterval(() => {
+                currentIndex = (currentIndex + 1) % 3;
+                slider.scrollTo({
+                    left: currentIndex * (slider.offsetWidth + 15),
+                    behavior: 'smooth'
+                });
+                
+                // Update dots
+                dots.forEach((dot, index) => {
+                    dot.classList.toggle('active', index === currentIndex);
+                });
+            }, 5000);
+            
+            // Dot click functionality
+            dots.forEach((dot, index) => {
+                dot.addEventListener('click', () => {
+                    currentIndex = index;
+                    slider.scrollTo({
+                        left: currentIndex * (slider.offsetWidth + 15),
+                        behavior: 'smooth'
+                    });
+                    
+                    // Update dots
+                    dots.forEach((d, i) => {
+                        d.classList.toggle('active', i === currentIndex);
+                    });
+                });
+            });
+        }
+        
+        // Initialize events slider when page loads
+        document.addEventListener('DOMContentLoaded', initEventsSlider);
+        
+        // Add active state to nav items when clicked
+        document.querySelectorAll('.nav-item').forEach(item => {
+            item.addEventListener('click', function() {
+                if (!this.classList.contains('live-tv')) {
+                    document.querySelectorAll('.nav-item').forEach(nav => {
+                        nav.classList.remove('active');
+                    });
+                    this.classList.add('active');
+                }
+            });
+        });
+        
+        // Close menu when clicking outside
+        document.getElementById('menuOverlay').addEventListener('click', function(e) {
+            if (e.target === this) {
+                closeMenu();
+            }
+        });
+        
+        // Close notifications when clicking outside
+        document.addEventListener('click', function(e) {
+            const notificationPanel = document.getElementById('notificationPanel');
+            const notificationIcon = document.querySelector('.header-icon');
+            
+            if (!notificationPanel.contains(e.target) && !notificationIcon.contains(e.target)) {
+                closeNotifications();
+            }
+        });
+        
+        // Simulate daily devotion notification at 8 AM
+        function checkDailyDevotionNotification() {
+            const now = new Date();
+            if (now.getHours() === 8 && now.getMinutes() === 0) {
+                // In a real app, this would trigger a push notification
+                console.log('Daily Devotion notification triggered');
+            }
+        }
+        
+        // Check for notifications every minute
+        setInterval(checkDailyDevotionNotification, 60000);
+    </script>
+</body>
+</html>
